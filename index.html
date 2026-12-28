@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17253f" />
+    <meta name="description" content="Create a polished resume with live preview and print-ready PDF output." />
+    <title>Sira — Resume Builder</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar no-print">
+        <a class="brand" href="/" aria-label="Sira, home">
+          <span class="brand-mark" aria-hidden="true"><span></span><i></i></span>
+          <span class="brand-copy"><strong>Sira</strong><small>RESUME BUILDER</small></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="saved-indicator"><span class="status-dot"></span><span id="save-status">Ready to begin</span></span>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <span class="topbar-help">Everything stays on your device</span>
+          <button type="button" class="language-toggle" id="language-toggle">العربية</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="editor-column no-print" aria-labelledby="editor-heading">
+          <div class="editor-intro">
+            <div class="eyebrow"><span class="eyebrow-line"></span> Your workspace</div>
+            <h1 id="editor-heading">Shape your experience<br /><em>into one clear page.</em></h1>
+            <p>Fill in the details and watch your resume take shape in real time.</p>
+          </div>
+
+          <nav class="workflow-nav no-print" aria-label="Resume workflow">
+            <button type="button" class="workflow-step active" id="content-step"><span>01</span><strong>Content</strong><small>Write your story</small></button>
+            <span class="workflow-connector" aria-hidden="true"></span>
+            <button type="button" class="workflow-step" id="design-step"><span>02</span><strong>Design</strong><small>Choose your look</small></button>
+          </nav>
+
+          <div class="progress-card" aria-label="Resume completion progress">
+            <div class="progress-card-top"><span>Resume completion</span><strong id="completion-value">0%</strong></div>
+            <div class="progress-track"><span id="completion-bar"></span></div>
+            <div class="progress-card-bottom"><span id="completion-hint">Start with your personal details</span><span class="step-count">01 / 04</span></div>
+          </div>
+
+          <form id="cv-form" class="editor-form" autocomplete="off">
+            <section class="form-card" aria-labelledby="personal-heading">
+              <div class="section-heading">
+                <span class="section-number">01</span>
+                <div><h2 id="personal-heading">Personal details</h2><p>How can employers reach you?</p></div>
+              </div>
+              <div class="photo-field">
+                <label for="photo-input">Profile photo</label>
+                <div class="photo-row">
+                  <div class="photo-thumb"><img id="editor-photo" alt="Profile preview" hidden /><span id="photo-placeholder" aria-hidden="true">+</span></div>
+                  <div class="photo-actions"><label class="photo-upload-button" for="photo-input">Upload photo<input id="photo-input" type="file" accept="image/png,image/jpeg,image/webp" /></label><button type="button" class="photo-remove-button" id="remove-photo" hidden>Remove</button><small>JPG, PNG or WebP · up to 2 MB</small></div>
+                </div>
+              </div>
+              <div class="field-grid field-grid-2">
+                <div class="field field-wide"><label for="fullName">Full name <span>*</span></label><input id="fullName" name="fullName" type="text" placeholder="e.g. Alex Morgan" /></div>
+                <div class="field"><label for="jobTitle">Job title</label><input id="jobTitle" name="jobTitle" type="text" placeholder="e.g. Front-end developer" /></div>
+                <div class="field"><label for="location">City / country</label><input id="location" name="location" type="text" placeholder="Doha, Qatar" /></div>
+                <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" dir="ltr" placeholder="hello@example.com" /></div>
+                <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" dir="ltr" placeholder="+974 0000 0000" /></div>
+              </div>
+              <div class="field"><label for="summary">Professional summary</label><textarea id="summary" name="summary" rows="4" placeholder="Write a concise overview of your experience and career goals..."></textarea><span class="field-note">Keep it to two to four lines and lead with the value you bring.</span></div>
+            </section>
+
+            <section class="form-card" aria-labelledby="experience-heading">
+              <div class="section-heading">
+                <span class="section-number">02</span>
+                <div><h2 id="experience-heading">Work experience</h2><p>Your strongest professional moments</p></div>
+              </div>
+              <div id="experience-list" class="dynamic-list"></div>
+              <button type="button" class="add-button" id="add-experience"><span>＋</span> Add work experience</button>
+            </section>
+
+            <section class="form-card" aria-labelledby="education-heading">
+              <div class="section-heading">
+                <span class="section-number">03</span>
+                <div><h2 id="education-heading">Education</h2><p>The learning behind your path</p></div>
+              </div>
+              <div id="education-list" class="dynamic-list"></div>
+              <button type="button" class="add-button" id="add-education"><span>＋</span> Add education</button>
+            </section>
+
+            <section class="form-card" aria-labelledby="skills-heading">
+              <div class="section-heading">
+                <span class="section-number">04</span>
+                <div><h2 id="skills-heading">Skills</h2><p>What do you do best?</p></div>
+              </div>
+              <div class="field"><label for="skills">Skills <span class="label-muted">separate with commas</span></label><input id="skills" name="skills" type="text" placeholder="HTML, interface design, project management" /><span class="field-note">Each skill will appear as a tidy tag in the preview.</span></div>
+            </section>
+          </form>
+
+          <div class="editor-actions">
+            <button type="button" class="primary-action" id="print-button"><span class="action-icon" aria-hidden="true"></span> Print / save PDF</button>
+            <button type="button" class="secondary-action" id="sample-button">Fill example</button>
+            <button type="button" class="reset-action" id="reset-button">Clear all</button>
+          </div>
+          <p class="privacy-note"><span class="privacy-glyph" aria-hidden="true"></span> Your draft is saved automatically in this browser only.</p>
+        </section>
+
+        <section class="preview-column" aria-labelledby="preview-heading">
+          <div class="studio-toolbar no-print" aria-label="Resume design studio">
+            <div class="carousel-heading"><span class="toolbar-kicker">DESIGN STUDIO</span><strong>Choose the look after your story is ready</strong><small>Every template uses the same content you entered.</small></div>
+            <div class="carousel-arrows"><button type="button" id="carousel-prev" aria-label="Previous templates">←</button><span id="carousel-position">01 / 08</span><button type="button" id="carousel-next" aria-label="Next templates">→</button></div>
+            <div class="template-carousel" id="template-carousel" role="listbox" aria-label="Choose a resume template">
+              <button type="button" class="template-option template-card active" data-template="modern"><span class="mini-paper mini-modern"><i></i><b></b></span><strong>Modern Sidebar</strong><small>Clean & flexible</small></button>
+              <button type="button" class="template-option template-card" data-template="harvard"><span class="mini-paper mini-harvard"><i></i><b></b></span><strong>Harvard Classic</strong><small>Formal & timeless</small></button>
+              <button type="button" class="template-option template-card" data-template="executive"><span class="mini-paper mini-executive"><i></i><b></b></span><strong>Executive Banner</strong><small>Bold & confident</small></button>
+              <button type="button" class="template-option template-card" data-template="swiss"><span class="mini-paper mini-swiss"><i></i><b></b></span><strong>Minimalist Swiss</strong><small>Structured & quiet</small></button>
+              <button type="button" class="template-option template-card" data-template="creative"><span class="mini-paper mini-creative"><i></i><b></b></span><strong>Creative Split</strong><small>Expressive & warm</small></button>
+              <button type="button" class="template-option template-card" data-template="oxford"><span class="mini-paper mini-oxford"><i></i><b></b></span><strong>Oxford Academic</strong><small>Refined & scholarly</small></button>
+              <button type="button" class="template-option template-card" data-template="timeline"><span class="mini-paper mini-timeline"><i></i><b></b></span><strong>Tech Timeline</strong><small>Focused & modern</small></button>
+              <button type="button" class="template-option template-card" data-template="corporate"><span class="mini-paper mini-corporate"><i></i><b></b></span><strong>Corporate Slate</strong><small>Polished & direct</small></button>
+            </div>
+            <div class="design-controls"><label class="theme-control"><span class="toolbar-label">Accent</span><input id="theme-color" type="color" value="#3a73d9" aria-label="Choose accent color" /></label><label class="font-control"><span class="toolbar-label">Font</span><select id="font-family" aria-label="Choose resume font"><option value="system">Modern Sans</option><option value="serif">Classic Serif</option><option value="geometric">Geometric</option><option value="mono">Technical Mono</option></select></label></div>
+          </div>
+          <div class="preview-toolbar no-print">
+            <div><span class="live-pulse"></span><span id="preview-heading">Live preview</span></div>
+            <span class="paper-spec">A4 · one page</span>
+          </div>
+          <div class="paper-stage">
+            <article class="cv-paper template-modern" id="cv-document" aria-label="Resume preview">
+              <header class="cv-header">
+                <div class="cv-header-main">
+                  <h2 id="preview-name" class="cv-name placeholder-text">Full name</h2>
+                  <p id="preview-title" class="cv-title placeholder-text">Job title</p>
+                </div>
+                <img id="preview-photo" class="preview-photo" alt="Profile photo" hidden />
+                <div class="cv-accent-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="cv-contact" id="preview-contact">
+                  <span id="preview-email" class="placeholder-text">hello@example.com</span>
+                  <span id="preview-phone" class="placeholder-text">+974 0000 0000</span>
+                  <span id="preview-location" class="placeholder-text">City, country</span>
+                </div>
+              </header>
+
+              <section class="cv-block" id="block-summary"><h3>Professional summary</h3><p id="preview-summary" class="cv-summary placeholder-text">Your professional summary will appear here. Add a few lines that give readers a quick sense of your experience and direction.</p></section>
+              <section class="cv-block" id="block-experience"><h3>Work experience</h3><div id="preview-experience" class="cv-items"><p class="empty-preview">Your experience will appear here as you add it.</p></div></section>
+              <section class="cv-block" id="block-education"><h3>Education</h3><div id="preview-education" class="cv-items"><p class="empty-preview">Your education will appear here as you add it.</p></div></section>
+              <section class="cv-block" id="block-skills"><h3>Skills</h3><ul id="preview-skills" class="skills-list"><li class="placeholder-skill">A skill</li><li class="placeholder-skill">Another skill</li></ul></section>
+              <footer class="cv-footer"><span>Professional resume</span><span id="preview-footer-name">Full name</span></footer>
+            </article>
+          </div>
+          <div class="preview-tip no-print"><span class="tip-icon" aria-hidden="true"></span><p><strong>Quick tip</strong><br />Use clear action verbs when describing achievements, such as “built”, “led”, and “improved”.</p></div>
+        </section>
+      </main>
+    </div>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
