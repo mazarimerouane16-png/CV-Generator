@@ -1,7 +1,16 @@
-# Sira Resume Builder
+# سيرة — Sira Resume Builder
 
-Sira is a lightweight English-first resume builder with live A4 preview, optional profile photo upload, dynamic work experience and education entries, browser-only autosave, print-to-PDF output, eight visual templates, accent color and font controls, and an instant Arabic RTL / English LTR switch.
+منشئ سيرة ذاتية مجاني وسهل الاستخدام يعمل مباشرة في المتصفح مع خصوصية كاملة، ومعاينة حية لصفحة A4، وطباعة/حفظ PDF فوري، ودعم ثنائي اللغة (العربية RTL / الإنجليزية LTR).
 
-The app is intentionally dependency-free. Open `index.html` through the managed preview or a static server. The workflow is split into two clear moments: write the content first, then use the Design Studio carousel to compare visual templates without re-entering anything. Upload a JPG, PNG, or WebP profile photo (up to 2 MB) in Personal details and it will appear on the resume sheet. Use the carousel to switch between Modern Sidebar, Harvard Classic, Executive Banner, Minimalist Swiss, Creative Split, Oxford Academic, Tech Timeline, and Corporate Slate. The accent picker and font selector apply to the resume preview immediately. The language button switches interface labels and document direction without clearing the current draft.
+## أبرز المميزات
+- **نموذج واحد موحّد بتحكم كامل بالألوان فقط**: تم توحيد القوالب في تصميم واحد احترافي متوافق مع أنظمة الفرز (ATS)، مع **8 لوحات ألوان جاهزة** لنفس النموذج وإمكانية تعديل كل لون بدقة (اللون الأساسي، لون العناوين والاسم، لون النصوص، وخلفية الورقة) مع تنبيه تلقائي عند ضعف التباين.
+- **تحكم كامل بالخطوط والتباعد**: اختيار مستقل لخط العناوين وخط النصوص (Cairo، IBM Plex Sans Arabic، Tajawal، Readex Pro، Amiri، Noto Naskh، IBM Plex Mono)، بالإضافة إلى حجم الخط (صغير / متوسط / كبير) وتباعد الأسطر (مضغوط / مريح / واسع).
+- **تخصيص العناوين داخل السيرة**: إمكانية تعديل أسماء أقسام السيرة الذاتية مباشرة لتناسب مجالك أو الإعلان الوظيفي.
+- **مكتبة مقالات ودليل توظيف (`articles.js`)**: مقالات عملية ثنائية اللغة تغطي مفهوم السيرة الذاتية، وطريقة كتابتها خطوة بخطوة، والعناوين الأساسية داخل السيرة، واستراتيجيات البحث عن عمل، والأخطاء الشائعة، واختيار الألوان والخطوط — مع بحث وتصفية حسب التصنيف.
+- **حفظ تلقائي محلي**: تُحفظ المسودة وإعدادات الألوان والخطوط والصورة الشخصية (اختيارية حتى 2 ميجابايت) داخل المتصفح فقط دون أي اعتماديات خارجية.
 
-The core source files are `index.html`, `style.css`, `script.js`, and this README. The `dist/` folder mirrors the static publish output.
+## الملفات الأساسية
+- `index.html` — هيكل التطبيق (منشئ السيرة + قسم المقالات ودليل التوظيف).
+- `style.css` — نظام الألوان والواجهات، والنموذج الموحّد القابل للتخصيص، وتنسيقات الطباعة A4.
+- `articles.js` — محتوى المقالات والإرشادات باللغتين العربية والإنجليزية.
+- `script.js` — منطق المعاينة الحية، التحكم بالألوان والخطوط، الحفظ التلقائي، وتصفح المقالات.
